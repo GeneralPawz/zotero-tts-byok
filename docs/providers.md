@@ -90,6 +90,21 @@ Requests are sent as SSML; the voice ID is the Azure short name. Enter voices ma
 Gemini returns headerless 24 kHz mono PCM, which the plugin wraps in a WAV container before
 handing it to the reader.
 
+### Xiaomi MiMo
+
+| Field | Example |
+| --- | --- |
+| Base URL | `https://api.xiaomimimo.com/v1` |
+| Model | `mimo-v2.5-tts` |
+| Voice IDs | `mimo_default`, `冰糖`, `茉莉`, `苏打`, `白桦`, `Mia`, `Chloe`, `Milo`, `Dean` |
+
+Get a key at [platform.xiaomimimo.com](https://platform.xiaomimimo.com). MiMo's gateway has no
+`/audio/speech` route, so the plugin posts a chat completion whose reply carries the mp3 as
+base64 in `choices[0].message.audio.data`. MiMo publishes no voice list; the voices above are
+its documented built-ins, and the voice list pref can hold any id the platform accepts (including
+your own voice-clone ids). The `voicedesign` and `voiceclone` models take their voice direction
+from the text itself — put it in the style prompt or the document.
+
 ### Custom endpoint
 
 For anything else. Placeholders `{{text}}`, `{{voice}}`, `{{model}}`, `{{lang}}` and `{{key}}` are
