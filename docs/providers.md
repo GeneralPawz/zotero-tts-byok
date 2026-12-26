@@ -119,6 +119,28 @@ its documented built-ins, and the voice list pref can hold any id the platform a
 your own voice-clone ids). The `voicedesign` and `voiceclone` models take their voice direction
 from the text itself — put it in the style prompt or the document.
 
+### Edge TTS (via the local proxy)
+
+Microsoft's online neural voices (309 of them, free, no key) are not an OpenAI-compatible
+service, so they come in through `tools/edge-proxy/edge-proxy.py` in this repository: a small
+local server that fronts the maintained `edge-tts` library and answers on `/v1/audio/speech`
+and `/v1/audio/voices`. Run it, then add this plugin's **OpenAI-compatible** provider with:
+
+| Field | Value |
+| --- | --- |
+| Base URL | `http://127.0.0.1:8766/v1` |
+| Model | anything (ignored) |
+| Voice IDs | whatever **Load voices** fetches, e.g. `zh-CN-XiaoxiaoNeural`, `en-US-AriaNeural` |
+
+```bash
+pip install edge-tts
+python3 tools/edge-proxy/edge-proxy.py 8766
+```
+
+The proxy delegates the Microsoft protocol (token, WebSocket flow) to `edge-tts`, so protocol
+changes are fixed upstream rather than here. Keep it on localhost: it forwards text to
+Microsoft without authentication. It must be running whenever a voice behind it is played.
+
 ### Custom endpoint
 
 For anything else. Placeholders `{{text}}`, `{{voice}}`, `{{model}}`, `{{lang}}` and `{{key}}` are
