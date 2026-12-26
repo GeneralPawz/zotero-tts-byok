@@ -14,18 +14,19 @@ Zotero.BYOKTTS = new function () {
 	const PREFIX = 'byok:';
 	const ENABLED_VOICES_PATH = PathUtils.join(Zotero.Profile.dir, 'readAloudEnabledVoices.json');
 
-	// The built-in voices of mimo-v2.5-tts, from the platform's documentation. MiMo publishes no
-	// voice-list endpoint, so this is also what "Load voices" offers for the provider.
+	// The built-in voices of mimo-v2.5-tts, from the platform's documentation (language and gender
+	// per voice; mimo_default resolves to 冰糖 on the China cluster and Mia elsewhere). MiMo
+	// publishes no voice-list endpoint, so this is also what "Load voices" offers for the provider.
 	const XIAOMI_VOICES = [
-		{ id: 'mimo_default', label: 'MiMo Default', locales: ['zh', 'en'] },
-		{ id: '冰糖', label: '冰糖', locales: ['zh'] },
-		{ id: '茉莉', label: '茉莉', locales: ['zh'] },
-		{ id: '苏打', label: '苏打', locales: ['zh'] },
-		{ id: '白桦', label: '白桦', locales: ['zh'] },
-		{ id: 'Mia', label: 'Mia', locales: ['en'] },
-		{ id: 'Chloe', label: 'Chloe', locales: ['en'] },
-		{ id: 'Milo', label: 'Milo', locales: ['en'] },
-		{ id: 'Dean', label: 'Dean', locales: ['en'] }
+		{ id: 'mimo_default', label: 'MiMo Default (zh/en)', locales: ['zh', 'en'] },
+		{ id: '冰糖', label: '冰糖 (中文·女)', locales: ['zh'] },
+		{ id: '茉莉', label: '茉莉 (中文·女)', locales: ['zh'] },
+		{ id: '苏打', label: '苏打 (中文·男)', locales: ['zh'] },
+		{ id: '白桦', label: '白桦 (中文·男)', locales: ['zh'] },
+		{ id: 'Mia', label: 'Mia (EN·F)', locales: ['en'] },
+		{ id: 'Chloe', label: 'Chloe (EN·F)', locales: ['en'] },
+		{ id: 'Milo', label: 'Milo (EN·M)', locales: ['en'] },
+		{ id: 'Dean', label: 'Dean (EN·M)', locales: ['en'] }
 	];
 
 	const SAMPLE_TEXT = {

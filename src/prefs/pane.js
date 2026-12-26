@@ -56,15 +56,15 @@ var Zotero_BYOK_TTS = {
 			baseUrl: 'https://api.xiaomimimo.com/v1',
 			model: 'mimo-v2.5-tts',
 			voices: [
-				{ id: 'mimo_default', label: 'MiMo Default', locales: ['zh', 'en'] },
-				{ id: '冰糖', label: '冰糖', locales: ['zh'] },
-				{ id: '茉莉', label: '茉莉', locales: ['zh'] },
-				{ id: '苏打', label: '苏打', locales: ['zh'] },
-				{ id: '白桦', label: '白桦', locales: ['zh'] },
-				{ id: 'Mia', label: 'Mia', locales: ['en'] },
-				{ id: 'Chloe', label: 'Chloe', locales: ['en'] },
-				{ id: 'Milo', label: 'Milo', locales: ['en'] },
-				{ id: 'Dean', label: 'Dean', locales: ['en'] }
+				{ id: 'mimo_default', label: 'MiMo Default (zh/en)', locales: ['zh', 'en'] },
+				{ id: '冰糖', label: '冰糖 (中文·女)', locales: ['zh'] },
+				{ id: '茉莉', label: '茉莉 (中文·女)', locales: ['zh'] },
+				{ id: '苏打', label: '苏打 (中文·男)', locales: ['zh'] },
+				{ id: '白桦', label: '白桦 (中文·男)', locales: ['zh'] },
+				{ id: 'Mia', label: 'Mia (EN·F)', locales: ['en'] },
+				{ id: 'Chloe', label: 'Chloe (EN·F)', locales: ['en'] },
+				{ id: 'Milo', label: 'Milo (EN·M)', locales: ['en'] },
+				{ id: 'Dean', label: 'Dean (EN·M)', locales: ['en'] }
 			]
 		},
 		custom: { baseUrl: '', model: '', voices: [] }

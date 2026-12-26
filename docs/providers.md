@@ -98,6 +98,20 @@ handing it to the reader.
 | Model | `mimo-v2.5-tts` |
 | Voice IDs | `mimo_default`, `冰糖`, `茉莉`, `苏打`, `白桦`, `Mia`, `Chloe`, `Milo`, `Dean` |
 
+Per-voice language and gender, per the platform's voice table:
+
+| Voice ID | Language | Gender |
+| --- | --- | --- |
+| `mimo_default` | follows the cluster (China: `冰糖`, others: `Mia`) | — |
+| `冰糖`, `茉莉` | Chinese | female |
+| `苏打`, `白桦` | Chinese | male |
+| `Mia`, `Chloe` | English | female |
+| `Milo`, `Dean` | English | male |
+
+The reader only offers a voice for documents in the languages listed in its locales, so a Chinese
+voice never shows up for an English paper and vice versa; the default labels carry the language
+and gender too, so the capability is visible in the voice picker at a glance.
+
 Get a key at [platform.xiaomimimo.com](https://platform.xiaomimimo.com). MiMo's gateway has no
 `/audio/speech` route, so the plugin posts a chat completion whose reply carries the mp3 as
 base64 in `choices[0].message.audio.data`. MiMo publishes no voice list; the voices above are
