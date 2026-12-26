@@ -11,7 +11,7 @@ Bring your own text-to-speech key to Zotero 9's built-in Read Aloud, instead of 
 metered Standard/Premium minutes or falling back to the local SAPI voices.
 
 Works with OpenAI-compatible endpoints (including OpenRouter and self-hosted servers), ElevenLabs,
-Speechify, Azure Speech, Google Gemini TTS, or any custom endpoint. Adds a **sliders button** to
+Speechify, Azure Speech, Google Gemini TTS, Xiaomi MiMo, or any custom endpoint. Adds a **sliders button** to
 the reader toolbar for leaving out titles, running heads, footnotes, tables, formulas, citations,
 URLs and bracketed asides — and stitches sentences broken across a page break back together.
 

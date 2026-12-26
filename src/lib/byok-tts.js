@@ -14,6 +14,20 @@ Zotero.BYOKTTS = new function () {
 	const PREFIX = 'byok:';
 	const ENABLED_VOICES_PATH = PathUtils.join(Zotero.Profile.dir, 'readAloudEnabledVoices.json');
 
+	// The built-in voices of mimo-v2.5-tts, from the platform's documentation. MiMo publishes no
+	// voice-list endpoint, so this is also what "Load voices" offers for the provider.
+	const XIAOMI_VOICES = [
+		{ id: 'mimo_default', label: 'MiMo Default', locales: ['zh', 'en'] },
+		{ id: '冰糖', label: '冰糖', locales: ['zh'] },
+		{ id: '茉莉', label: '茉莉', locales: ['zh'] },
+		{ id: '苏打', label: '苏打', locales: ['zh'] },
+		{ id: '白桦', label: '白桦', locales: ['zh'] },
+		{ id: 'Mia', label: 'Mia', locales: ['en'] },
+		{ id: 'Chloe', label: 'Chloe', locales: ['en'] },
+		{ id: 'Milo', label: 'Milo', locales: ['en'] },
+		{ id: 'Dean', label: 'Dean', locales: ['en'] }
+	];
+
 	const SAMPLE_TEXT = {
 		de: 'Dies ist eine Beispielstimme für das Vorlesen von Texten.',
 		en: 'This is a sample of how this voice reads your documents.',
@@ -432,6 +446,8 @@ Zotero.BYOKTTS = new function () {
 				return this._azure(text, voice, locale);
 			case 'google':
 				return this._google(text, voice);
+			case 'xiaomi':
+				return this._xiaomi(text, voice);
 			case 'custom':
 				return this._custom(text, voice, locale);
 			case 'openai':
@@ -554,6 +570,26 @@ Zotero.BYOKTTS = new function () {
 		let data = this._dig(xhr.response, 'candidates.0.content.parts.0.inlineData.data');
 		if (!data) throw new Error('Gemini response contained no audio');
 		return this._pcmToWavBlob(this._base64ToBytes(data), 24000);
+	};
+
+	// Xiaomi MiMo TTS has no /audio/speech route (404 at the gateway): the text goes as an
+	// assistant message, and the mp3 comes back as base64 in choices[0].message.audio.data —
+	// the shape OpenAI gave its audio chat models.
+	this._xiaomi = async function (text, voice) {
+		let base = (this.getPref('baseUrl') || 'https://api.xiaomimimo.com/v1').replace(/\/+$/, '');
+		let headers = {
+			'Content-Type': 'application/json',
+			Authorization: 'Bearer ' + (this.getPref('apiKey') || '')
+		};
+		let body = this._withExtraBody({
+			model: this.getPref('model') || 'mimo-v2.5-tts',
+			messages: [{ role: 'assistant', content: text }],
+			audio: { format: 'mp3', voice: voice.id }
+		});
+		let xhr = await this._request('POST', base + '/chat/completions', headers, JSON.stringify(body), 'json');
+		let data = this._dig(xhr.response, 'choices.0.message.audio.data');
+		if (!data) throw new Error('Xiaomi MiMo response contained no audio — is the Model a speech model?');
+		return this._blob([this._base64ToBytes(data)], 'audio/mpeg');
 	};
 
 	this._custom = async function (text, voice, locale) {
@@ -755,6 +791,11 @@ Zotero.BYOKTTS = new function () {
 				cursor = next;
 			}
 			return voices;
+		}
+
+		if (provider === 'xiaomi') {
+			// MiMo publishes no voice-list endpoint; offer its documented built-in voices.
+			return XIAOMI_VOICES.map(v => ({ ...v }));
 		}
 
 		if (provider === 'openai') {

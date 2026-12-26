@@ -47,6 +47,7 @@ jobs:
           node test/check-highlight.js
           node test/check-pane.js
           node test/check-docs.js
+          node test/check-xiaomi.js
           node test/check-workflows.js
 
       - name: Build for the dev channel

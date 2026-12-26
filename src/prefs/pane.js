@@ -52,6 +52,21 @@ var Zotero_BYOK_TTS = {
 				{ id: 'Charon', label: 'Charon', locales: ['en', 'de'] }
 			]
 		},
+		xiaomi: {
+			baseUrl: 'https://api.xiaomimimo.com/v1',
+			model: 'mimo-v2.5-tts',
+			voices: [
+				{ id: 'mimo_default', label: 'MiMo Default', locales: ['zh', 'en'] },
+				{ id: '冰糖', label: '冰糖', locales: ['zh'] },
+				{ id: '茉莉', label: '茉莉', locales: ['zh'] },
+				{ id: '苏打', label: '苏打', locales: ['zh'] },
+				{ id: '白桦', label: '白桦', locales: ['zh'] },
+				{ id: 'Mia', label: 'Mia', locales: ['en'] },
+				{ id: 'Chloe', label: 'Chloe', locales: ['en'] },
+				{ id: 'Milo', label: 'Milo', locales: ['en'] },
+				{ id: 'Dean', label: 'Dean', locales: ['en'] }
+			]
+		},
 		custom: { baseUrl: '', model: '', voices: [] }
 	},
 
@@ -216,6 +231,7 @@ var Zotero_BYOK_TTS = {
 		elevenlabs: ['eleven_turbo_v2_5', 'eleven_multilingual_v2', 'eleven_flash_v2_5'],
 		speechify: ['simba-3.0', 'simba-3.2', 'simba-english', 'simba-multilingual'],
 		google: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'],
+		xiaomi: ['mimo-v2.5-tts', 'mimo-v2.5-tts-voicedesign', 'mimo-v2.5-tts-voiceclone'],
 		azure: [],
 		custom: []
 	},
@@ -937,11 +953,11 @@ var Zotero_BYOK_TTS = {
 		}
 		let loadButton = document.getElementById('byok-load-voices');
 		if (loadButton) {
-			loadButton.disabled = !['openai', 'openrouter', 'elevenlabs', 'speechify'].includes(provider);
+			loadButton.disabled = !['openai', 'openrouter', 'elevenlabs', 'speechify', 'xiaomi'].includes(provider);
 		}
 		let modelsButton = document.getElementById('byok-load-models');
 		if (modelsButton) {
-			modelsButton.disabled = ['azure', 'custom'].includes(provider);
+			modelsButton.disabled = ['azure', 'xiaomi', 'custom'].includes(provider);
 		}
 		this.resetModelList();
 		this.updateVoicesView();
